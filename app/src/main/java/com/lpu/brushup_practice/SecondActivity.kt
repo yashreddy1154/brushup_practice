@@ -15,6 +15,11 @@ class SecondActivity : AppCompatActivity() {
         val greet: TextView=findViewById(R.id.greet)
 
         val username=intent.getStringExtra("USERNAME")
-        greet.text="Hello $username\n How are you doing?"
+
+        if(username.isNullOrEmpty()){
+            greet.text="Hello Guest\n How are you doing?"
+            }else{
+            greet.text="Hello $username\n How are you doing?"
+        }
     }
 }
